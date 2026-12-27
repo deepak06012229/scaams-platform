@@ -155,7 +155,7 @@ async function seedOptionalPlatformAdmin(prisma: PrismaClient): Promise<boolean>
         data: {
           id: uuidV7(),
           actorUserId: userId,
-          actorType: 'SYSTEM',
+          actorType: 'SYSTEM_JOB',
           action: 'SEED_PLATFORM_ADMIN_BOOTSTRAPPED',
           entityType: 'User',
           entityId: userId,

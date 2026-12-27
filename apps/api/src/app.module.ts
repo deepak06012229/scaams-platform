@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppConfigModule } from './common/config/app-config.module';
+import { GuardsModule } from './common/guards/guards.module';
 import { AppLoggerModule } from './common/logging/app-logger.module';
 import { PrismaModule } from './infrastructure/database/prisma.module';
 import { HealthModule } from './infrastructure/health/health.module';
@@ -8,6 +9,13 @@ import { OutboxModule } from './infrastructure/outbox/outbox.module';
 import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
+import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
+import { InstitutionsModule } from './modules/governance/institutions/institutions.module';
+import { PlatformAdminModule } from './modules/governance/platform-admin/platform-admin.module';
+import { AuthModule } from './modules/identity/auth/auth.module';
+import { MembershipsModule } from './modules/identity/memberships/memberships.module';
+import { RolesPermissionsModule } from './modules/identity/roles-permissions/roles-permissions.module';
+import { UsersModule } from './modules/identity/users/users.module';
 
 @Module({
   imports: [
@@ -20,6 +28,14 @@ import { StorageModule } from './infrastructure/storage/storage.module';
     StorageModule,
     MailModule,
     HealthModule,
+    AuditLogsModule,
+    RolesPermissionsModule,
+    GuardsModule,
+    AuthModule,
+    UsersModule,
+    PlatformAdminModule,
+    InstitutionsModule,
+    MembershipsModule,
   ],
 })
 export class AppModule {}

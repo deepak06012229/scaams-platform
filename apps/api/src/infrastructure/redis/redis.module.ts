@@ -1,5 +1,6 @@
 import {
   Global,
+  HttpStatus,
   Inject,
   Injectable,
   Logger,
@@ -7,8 +8,10 @@ import {
   OnModuleDestroy,
   OnModuleInit,
 } from '@nestjs/common';
+import { ErrorCodes } from '@scaams/constants';
 import Redis from 'ioredis';
 import { AppConfigService } from '../../common/config/app-config.module';
+import { DomainException } from '../../common/exceptions/domain.exception';
 
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
@@ -102,9 +105,34 @@ export class CacheService {
   }
 }
 
+@Injectable()
+export class RateLimitService {
+  constructor(@Inject(RedisService) private readonly redis: RedisService) {}
+
+  async assertWithinLimit(params: {
+    bucketKey: string;
+    limit: number;
+    windowSeconds: number;
+    message?: string;
+  }): Promise<void> {
+    const redisKey = `scaams:rl:${params.bucketKey}`;
+    const count = await this.redis.client.incr(redisKey);
+    if (count === 1) {
+      await this.redis.client.expire(redisKey, params.windowSeconds);
+    }
+    if (count > params.limit) {
+      throw new DomainException(
+        HttpStatus.TOO_MANY_REQUESTS,
+        ErrorCodes.RATE_LIMIT_EXCEEDED,
+        params.message ?? 'Too many requests. Please try again later.',
+      );
+    }
+  }
+}
+
 @Global()
 @Module({
-  providers: [RedisService, CacheService],
-  exports: [RedisService, CacheService],
+  providers: [RedisService, CacheService, RateLimitService],
+  exports: [RedisService, CacheService, RateLimitService],
 })
 export class RedisModule {}
