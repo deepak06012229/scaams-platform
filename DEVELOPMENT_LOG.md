@@ -1,0 +1,31 @@
+# SCAAMS 2.0 — Development Log
+
+> **Organization:** EditoLabs  
+> **Repository:** `scaams-platform` (`https://github.com/deepak06012229/scaams-platform.git`)
+
+---
+
+## 2026-12-27 — Infrastructure & Database Implementation Resume
+
+### Milestone 0A: Architecture Blueprint & Schema Implementation (Pre-Migration)
+- Completed complete backend architecture blueprint (`documentation/backend/`, 11 technical documents including `SCHEMA_CHANGE_REGISTER.md` with G1–G11, 21 new models, Transactional Outbox, and SaaS subscription capability).
+- Updated `prisma/schema.prisma` (`66` models, `71` enums) and generated Prisma Client `7.8.0`.
+- Executed `npx prisma format` and `npx prisma validate` (`0` errors, `0` warnings).
+- Verified offline Prisma PostgreSQL DDL (`66` tables, `233` FKs: `207` `RESTRICT`, `20` `SET NULL`, `6` `CASCADE`; `98` unique indexes, `104` non-unique indexes) against `database/sql/001_companion_constraints.sql` (`0` errors).
+
+### Milestone 0B: Docker Infrastructure Setup (Completed)
+- Verified Docker `29.10.2` and Docker Compose `v5.8.1` with `infrastructure/docker/docker-compose.yml` (`docker compose config` passed exit `0`).
+- Resolved Docker Hub / Quay `minio/minio` & `minio/mc` access restrictions by switching MinIO services cleanly to `pgsty/minio:latest` and `pgsty/mc:latest` (verifying `curl`, `mc`, and `/usr/bin/docker-entrypoint.sh`).
+- Started and verified local containers via `docker compose up -d`:
+  - `scaams-postgres` (`postgres:16-alpine`, `5432`): healthy; PostgreSQL 16.16 running with `scaams` and least-privilege `scaams_app` role.
+  - `scaams-redis` (`redis:7-alpine`, `6379`): healthy; verified `PING` -> `+PONG`.
+  - `scaams-minio` (`pgsty/minio:latest`, `9000`/`9001`) + `scaams-minio-init` (exited `0`): healthy; private bucket `scaams-private` created and accessible (`200 OK` on `/minio/health/live`).
+  - `scaams-mailpit` (`axllent/mailpit:latest`, `1025`/`8025`): healthy; SMTP banner verified (`220 ... Mailpit ESMTP Service ready`) and web API `200 OK`.
+  - `scaams-clamav`: configured under optional `security` Compose profile (`CLAMAV_ENABLED=false` in local `.env`).
+
+### Milestone 0C: Initial Database Migration & Constraint Verification (Completed)
+- Appended `REVOKE UPDATE, DELETE ON TABLE audit_logs, enrollment_movement_logs, result_publication_histories FROM scaams_app;` to `database/sql/001_companion_constraints.sql`.
+- Generated initial Prisma migration (`prisma/migrations/20261227141128_init_scaams_v2_schema/migration.sql`, `--create-only`), inspected SQL (`0` destructive `DROP`/`TRUNCATE`/`DELETE FROM` statements; `71` enums, `66` tables, `233` FKs, `13` Prisma partial indexes), and integrated `001_companion_constraints.sql`.
+- Applied migration cleanly via `npx prisma migrate deploy` and verified `npx prisma migrate status` (`Database schema is up to date!`).
+- Verified live PostgreSQL 16 catalog: `67` tables (`66` domain + `_prisma_migrations`), `71` enums, `16` triggers, `3` `btree_gist` exclusion constraints, `67` check constraints, `233` foreign keys.
+- Added automated PostgreSQL integration suite [`tests/database/constraints.test.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/tests/database/constraints.test.ts) (`npm run test:db`) and ran `npx tsx --test tests/database/constraints.test.ts`: **8/8 suites PASS, 0 failures, 0 skipped** (covering G1–G11, `AttendanceQrToken` deletion retaining `AttendanceRecord` scope, HOD escalation maker-checker, bidirectional assignment marks triggers, `btree_gist` timetable exclusions, composite tenant FKs, append-only triggers + `scaams_app` `DELETE`/`UPDATE` privilege denials, and Prisma 7 `@prisma/adapter-pg` client query).

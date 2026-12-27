@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build & Generated Artifacts
+dist/
+build/
+.next/
+out/
+coverage/
+prisma/generated/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs & Runtime
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test Artifacts
+playwright-report/
+test-results/
+tmp/
