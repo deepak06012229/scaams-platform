@@ -12,8 +12,12 @@
     "prisma:validate": "prisma validate",
     "prisma:generate": "prisma generate",
     "prisma:migrate:diff": "prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script",
+    "prisma:seed": "tsx prisma/seed.ts",
     "test:db": "tsx --test tests/database/constraints.test.ts",
-    "build": "npm run build --workspaces --if-present",
+    "test:phase0": "tsx --test tests/phase0/infrastructure.test.ts",
+    "start:api": "npm run start --workspace=@scaams/api",
+    "start:worker": "npm run start --workspace=@scaams/worker",
+    "build": "npm run build --workspace=@scaams/constants && npm run build --workspace=@scaams/shared-types && npm run build --workspace=@scaams/validation && npm run build --workspace=@scaams/api-client && npm run build --workspace=@scaams/ui-tokens && npm run build --workspace=@scaams/api && npm run build --workspace=@scaams/worker",
     "test": "npm run test --workspaces --if-present"
   },
   "engines": {
