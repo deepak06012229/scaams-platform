@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.9 `ParentsModule` Completed -> Running Phase 2 Exit Verification)
+> **Current Stage:** Phase 2 Completed & Verified — Ready for Phase 3 Authorization (`AttendanceModule`, `AssignmentsModule`, `ResourcesModule`, `ExaminationsModule`, `ResultsModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -20,6 +20,7 @@
 | **Phase 2.7 — `StudentsModule` & `StaffModule`** | Completed | `/api/v1/students*`, `/api/v1/staff*`, BullMQ + MinIO CSV imports, strict Teacher student visibility scope, quota guards; `students-staff.spec.ts` **1/1 pass** |
 | **Phase 2.8 — `EnrollmentsModule`** | Completed | `/api/v1/enrollments*`, `/subject-enrollments*`, capacity/roll guards, batch promote, mid-term transfer + immutable `EnrollmentMovementLog`; `enrollments.spec.ts` **1/1 pass** |
 | **Phase 2.9 — `ParentsModule`** | Completed | `/api/v1/parents/children`, `/api/v1/parent-links*`, multi-child verified access, `SELF_LINK_FORBIDDEN`, verify/revoke w/ snapshot; `parents.spec.ts` **1/1 pass** |
+| **Phase 2 Regression (`test:all`)** | Completed | Full regression: `test:db` **8/8**, `test:phase0` **8/8**, `test:phase1` **4/4**, `test:phase2` **10/10 (9 suites)**; **105** OpenAPI paths verified |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -34,4 +35,5 @@
 - **`6f4b378`:** `feat(academic): implement and test TimetableModule and session materialization` — Pushed to `origin/main`
 - **`cf8497e`:** `feat(people): implement and test StudentsModule, StaffModule, and BullMQ CSV import worker` — Pushed to `origin/main`
 - **`c3dac22`:** `feat(people): implement and test EnrollmentsModule with transfers and promotions` — Pushed to `origin/main`
-- **Phase 2.9 commit:** Staging & pushing `ParentsModule` milestone.
+- **`30ba6fe`:** `feat(people): implement and test ParentsModule with verification and revocation` — Pushed to `origin/main`
+- **Phase 2 exit docs commit:** Recording verified Phase 2 completion & `test:all` results.
