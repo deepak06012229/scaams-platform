@@ -22,6 +22,10 @@ import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule, RedisService } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
 import {
+  AttendanceModule,
+  AttendanceService,
+} from './modules/classroom/attendance/attendance.module';
+import {
   FilesModule,
   FilesService,
 } from './modules/content/files/files.module';
@@ -137,6 +141,42 @@ export class FilesSecurityWorkerProcessor extends WorkerHost {
   }
 }
 
+@Processor(QUEUES.ATTENDANCE_LIFECYCLE, { concurrency: 5 })
+export class AttendanceLifecycleWorkerProcessor extends WorkerHost {
+  private readonly logger = new Logger(
+    AttendanceLifecycleWorkerProcessor.name,
+  );
+
+  constructor(
+    @Inject(AttendanceService) private readonly attendance: AttendanceService,
+  ) {
+    super();
+  }
+
+  async process(
+    job: Job<OutboxDispatchPayload<Record<string, unknown>>>,
+  ): Promise<unknown> {
+    if (job.name === OUTBOX_TOPICS.LECTURE_AUTO_LOCK) {
+      const institutionId = String(job.data.payload?.institutionId ?? '');
+      const lectureSessionId = String(job.data.payload?.lectureSessionId ?? '');
+      if (!institutionId || !lectureSessionId) {
+        throw new Error(`Invalid auto-lock payload for job ${job.id}`);
+      }
+      const res = await this.attendance.finalizeAndLockSessionInternal({
+        institutionId,
+        sessionId: lectureSessionId,
+        actorUserId: null,
+        actorRole: null,
+        finalizeAbsent: true,
+      });
+      this.logger.log(`Auto-locked lecture session ${lectureSessionId}`);
+      return res;
+    }
+    this.logger.debug(`Unhandled attendance lifecycle job "${job.name}" (${job.id})`);
+    return { skipped: true };
+  }
+}
+
 @Injectable()
 export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OutboxPollerService.name);
@@ -180,11 +220,13 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     MailModule,
     BulkImportsModule,
     FilesModule,
+    AttendanceModule,
   ],
   providers: [
     NotificationsWorkerProcessor,
     BulkImportsWorkerProcessor,
     FilesSecurityWorkerProcessor,
+    AttendanceLifecycleWorkerProcessor,
     OutboxPollerService,
   ],
 })

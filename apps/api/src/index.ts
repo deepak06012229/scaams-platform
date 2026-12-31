@@ -39,3 +39,4 @@ export * from './modules/people/staff/staff.module';
 export * from './modules/people/enrollments/enrollments.module';
 export * from './modules/people/parents/parents.module';
 export * from './modules/content/files/files.module';
+export * from './modules/classroom/attendance/attendance.module';

@@ -46,7 +46,7 @@ import {
 import { DomainException } from '../../../common/exceptions/domain.exception';
 import { assertDepartmentScope } from '../../../common/utils/scope.util';
 import { generateUuidV7 } from '../../../common/utils/uuid.util';
-import { PrismaService } from '../../../infrastructure/database/prisma.module';
+import { PrismaService, type TransactionClient } from '../../../infrastructure/database/prisma.module';
 import {
   AuditLogsModule,
   AuditLogsService,
@@ -361,6 +361,122 @@ export class EnrollmentsService {
       },
     });
     return !!enr;
+  }
+
+  /**
+   * Resolves the authoritative ordered student roster enrolled in a SubjectOffering
+   * across DIVISION, DIVISION_BATCH, or ELECTIVE scopes.
+   */
+  async getEnrolledRosterForOffering(
+    institutionId: string,
+    subjectOfferingId: string,
+    tx?: TransactionClient,
+  ) {
+    const db = tx ?? this.prisma;
+    const offering = await db.subjectOffering.findFirst({
+      where: { id: subjectOfferingId, institutionId },
+      select: {
+        id: true,
+        academicTermId: true,
+        offeringScope: true,
+        divisionId: true,
+        divisionBatchId: true,
+      },
+    });
+    if (!offering) {
+      return [];
+    }
+
+    if (offering.offeringScope === 'ELECTIVE') {
+      const subEnrollments = await db.subjectEnrollment.findMany({
+        where: {
+          institutionId,
+          subjectOfferingId: offering.id,
+          status: 'ACTIVE',
+          studentProfile: { deletedAt: null },
+        },
+        include: {
+          studentEnrollment: { select: { rollNumber: true } },
+          studentProfile: {
+            select: {
+              id: true,
+              admissionNumber: true,
+              academicStatus: true,
+              membership: {
+                select: {
+                  user: {
+                    select: {
+                      id: true,
+                      firstName: true,
+                      lastName: true,
+                      email: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      return subEnrollments
+        .map((s) => ({
+          studentProfileId: s.studentProfile.id,
+          rollNumber: s.studentEnrollment.rollNumber,
+          admissionNumber: s.studentProfile.admissionNumber,
+          academicStatus: s.studentProfile.academicStatus,
+          userId: s.studentProfile.membership.user.id,
+          firstName: s.studentProfile.membership.user.firstName,
+          lastName: s.studentProfile.membership.user.lastName,
+          email: s.studentProfile.membership.user.email,
+        }))
+        .sort((a, b) => a.rollNumber.localeCompare(b.rollNumber));
+    }
+
+    const enrollments = await db.studentEnrollment.findMany({
+      where: {
+        institutionId,
+        academicTermId: offering.academicTermId,
+        enrollmentStatus: 'ACTIVE',
+        divisionId: offering.divisionId ?? undefined,
+        ...(offering.offeringScope === 'DIVISION_BATCH'
+          ? { divisionBatchId: offering.divisionBatchId ?? undefined }
+          : {}),
+        studentProfile: { deletedAt: null },
+      },
+      orderBy: { rollNumber: 'asc' },
+      include: {
+        studentProfile: {
+          select: {
+            id: true,
+            admissionNumber: true,
+            academicStatus: true,
+            membership: {
+              select: {
+                user: {
+                  select: {
+                    id: true,
+                    firstName: true,
+                    lastName: true,
+                    email: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return enrollments.map((e) => ({
+      studentProfileId: e.studentProfile.id,
+      rollNumber: e.rollNumber,
+      admissionNumber: e.studentProfile.admissionNumber,
+      academicStatus: e.studentProfile.academicStatus,
+      userId: e.studentProfile.membership.user.id,
+      firstName: e.studentProfile.membership.user.firstName,
+      lastName: e.studentProfile.membership.user.lastName,
+      email: e.studentProfile.membership.user.email,
+    }));
   }
 
   async list(actor: AuthenticatedActor, query: ListEnrollmentsQueryDto) {

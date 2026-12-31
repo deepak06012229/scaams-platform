@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 3 Stage 3A (Milestone 3.1 `FilesModule` Completed -> Proceeding to `AttendanceModule`)
+> **Current Stage:** Phase 3 Stage 3A (Milestone 3.2 `AttendanceModule` Completed -> Proceeding to `AssignmentsModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -22,6 +22,7 @@
 | **Phase 2.9 — `ParentsModule`** | Completed | `/api/v1/parents/children`, `/api/v1/parent-links*`, multi-child verified access, `SELF_LINK_FORBIDDEN`, verify/revoke w/ snapshot; `parents.spec.ts` **1/1 pass** |
 | **Phase 2 Regression (`test:all`)** | Completed | Full regression: `test:db` **8/8**, `test:phase0` **8/8**, `test:phase1` **4/4**, `test:phase2` **10/10 (9 suites)**; **105** OpenAPI paths verified |
 | **Phase 3.1 — `FilesModule`** | Completed | `/api/v1/files/*`, MinIO presigned PUT/GET, server SHA-256, magic-byte/EICAR/ClamAV scan worker, parent isolation; `files.spec.ts` **1/1 pass** |
+| **Phase 3.2 — `AttendanceModule`** | Completed | `/api/v1/attendance/*`, signed rotating QR, replay/shared-device guard, GPS/Wi-Fi HMAC risk signals, lock & G4 escalation; `attendance.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -38,4 +39,5 @@
 - **`c3dac22`:** `feat(people): implement and test EnrollmentsModule with transfers and promotions` — Pushed to `origin/main`
 - **`30ba6fe`:** `feat(people): implement and test ParentsModule with verification and revocation` — Pushed to `origin/main`
 - **`788c892`:** `docs: record Phase 2 completion and full regression test results` — Pushed to `origin/main`
-- **Phase 3.1 commit:** Staging & pushing `FilesModule` & malware scanner milestone.
+- **`2293d56`:** `feat(content): implement and test FilesModule with malware scanning and worker` — Pushed to `origin/main`
+- **Phase 3.2 commit:** Staging & pushing `AttendanceModule` & dynamic QR worker milestone.
