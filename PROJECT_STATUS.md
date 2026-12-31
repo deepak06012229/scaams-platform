@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
-> **Last Updated:** 2026-12-27  
-> **Current Stage:** Phase 1 Verified & Complete — Ready for Phase 2 Academic Structure Modules
+> **Last Updated:** 2026-12-31  
+> **Current Stage:** Phase 2 (Module 2.1 `DepartmentsModule` Completed -> Proceeding to `AcademicYears` & `AcademicTerms`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -10,10 +10,12 @@
 | **Step 1 — Docker Infrastructure** | Completed | Postgres 16.16 (`5432`), Redis 7 (`6379`), MinIO (`9000`/`9001`, bucket `scaams-private`), Mailpit (`1025`/`8025`) healthy and verified from host |
 | **Step 2 — DB Migration & Trigger Tests** | Completed | `20261227141128_init_scaams_v2_schema` applied (`migrate status` up to date); `npm run test:db` **8/8 pass** |
 | **Step 3 — Phase 0 NestJS Foundation** | Completed | All 7 workspaces built; `prisma db seed` (4 SaaS plans); `npm run test:phase0` **8/8 pass**; all Phase 0 exit criteria verified |
-| **Step 4 — Phase 1 Auth & RBAC** | Completed | Full Auth, TOTP MFA, Refresh Reuse Detection, Platform/Tenant Guards, Invitations, Users/Devices, AuditLogs, Institutions, Memberships; `npm run test:phase1` **4/4 Jest suites pass** |
+| **Step 4 — Phase 1 Auth & RBAC** | Completed | Auth, TOTP MFA, Refresh Reuse Detection, Platform/Tenant Guards, Invitations, Users/Devices, AuditLogs, Institutions, Memberships; `npm run test:phase1` **4/4 Jest suites pass** |
+| **Phase 2.1 — `DepartmentsModule`** | Completed | `/api/v1/departments` CRUD + HOD role sync + soft-delete guards; `departments.spec.ts` **2/2 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
 - **`a65aab2`:** `chore(db): initialize Docker dev stack, schema v2 migration, and DB constraint suite` — Pushed to `origin/main`
 - **`e557ebc`:** `feat(core): complete Phase 0 NestJS API, Worker, Outbox, Storage, and shared packages` — Pushed to `origin/main`
-- **Phase 1 commit:** Staging & pushing verified Phase 1 Auth, MFA & RBAC milestone to `origin/main`.
+- **`f47cbda`:** `feat(auth): complete Phase 1 authentication, TOTP MFA, tenant guards, onboarding, and scoped RBAC` — Pushed to `origin/main`
+- **Phase 2.1 commit:** Staging & pushing `DepartmentsModule` milestone.

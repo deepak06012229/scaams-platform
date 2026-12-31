@@ -45,3 +45,11 @@
   - `npm run test:db` (`tsx --test`): **8/8 PASS, 0 failures, 0 skipped**
   - `npm run test:phase0` (`tsx --test`): **8/8 PASS, 0 failures, 0 skipped**
   - `npm run test:phase1` (`jest --config apps/api/jest.config.cjs --runInBand`): **4/4 suites PASS, 0 failures, 0 skipped** (covering strict `forbidNonWhitelisted` DTOs, Web CSRF, `PLATFORM_ADMIN` isolation, all 5 institutional role invitations/RBAC, refresh rotation & family reuse revocation, `429` rate limit, brute-force lockout, password reset, email verification, TOTP MFA anti-replay + backup codes, multi-institution switching, tenant suspension, and membership suspension).
+- Committed & pushed Phase 1 milestone to `origin/main` (`f47cbda`).
+
+## 2026-12-31 — Phase 2: Academic Structure, Timetable, Curriculum, People & Parents
+
+### Milestone 2.1: DepartmentsModule (`/api/v1/departments`) (Completed)
+- Added shared pagination & allowlisted sort helpers in [`pagination-query.dto.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/common/dto/pagination-query.dto.ts) and Phase 2 domain error codes (`RESOURCE_IN_USE`, `CAPACITY_EXCEEDED`, `SELF_LINK_FORBIDDEN`) in [`packages/constants/src/index.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/packages/constants/src/index.ts).
+- Implemented [`DepartmentsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/departments/departments.module.ts): `GET /departments`, `GET /departments/:id`, `POST /departments`, `PATCH /departments/:id`, `PUT /departments/:id/hod` (transactionally validates active staff membership and syncs/revokes `HOD` `MembershipRole`), and `DELETE /departments/:id` (soft-delete guarded against active classes/subjects/staff/students).
+- Executed `npm run build` (`0` errors across all 7 workspaces) and `npx jest --config apps/api/jest.config.cjs tests/phase2/departments.spec.ts --runInBand`: **2/2 tests PASS, 0 failures, 0 skipped**.
