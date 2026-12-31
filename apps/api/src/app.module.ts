@@ -13,6 +13,8 @@ import { AcademicTermsModule } from './modules/academic/academic-terms/academic-
 import { ExaminationsModule } from './modules/assessment/examinations/examinations.module';
 import { GradingModule } from './modules/assessment/grading/grading.module';
 import { ResultsModule } from './modules/assessment/results/results.module';
+import { AnnouncementsModule } from './modules/campus-life/announcements/announcements.module';
+import { ActivitiesModule } from './modules/campus-life/activities/activities.module';
 import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
 import { ClassesModule } from './modules/academic/classes/classes.module';
 import { CurriculumModule } from './modules/academic/curriculum/curriculum.module';
@@ -76,6 +78,8 @@ import { UsersModule } from './modules/identity/users/users.module';
     ExaminationsModule,
     GradingModule,
     ResultsModule,
+    AnnouncementsModule,
+    ActivitiesModule,
   ],
 })
 export class AppModule {}

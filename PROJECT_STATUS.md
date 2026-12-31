@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Stage 1–2 Web Foundation Completed -> Starting Stage 3 (Phase 4 Backend Modules)
+> **Current Stage:** Phase 4.1 Completed (`Announcements` & `Activities`) -> Starting `NotificationsModule` & `ReportsModule`
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -30,6 +30,7 @@
 | **Phase 3.7 — `ResultsModule`** | Completed | `/api/v1/results/*` (18 endpoints), L1/L2 + HOD-escalated review, post-lock corrections w/ `version++`, withhold masking, SGPA/CGPA publish; `results.spec.ts` **1/1 pass** |
 | **Phase 3 Regression (`test:all`)** | Completed | Full regression: `test:db` **8/8**, `test:phase0` **8/8**, `test:phase1` **4/4**, `test:phase2` **10/10 (9 suites)**, `test:phase3` **7/7 (7 suites)**; **165** OpenAPI paths verified |
 | **Web Stage 1–2 — Next.js App** | Completed | `@scaams/web` (Next.js 15 App Router, Tailwind v4), cookie/CSRF/MFA auth, tenant/role switchers, 6 role workspaces; `tsc --noEmit` & `next build` (17 routes) PASS |
+| **Phase 4.1 — `Announcements` & `Activities`** | Completed | `/api/v1/announcements*` (target authority + feed), `/api/v1/activities*` (atomic waitlist promotion); `announcements-activities.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -53,4 +54,5 @@
 - **`e267c69`:** `feat(assessment): implement and test ExaminationsModule and eligibility` — Pushed to `origin/main`
 - **`5498fd7`:** `feat(assessment): implement and test GradingModule with safe formula validation` — Pushed to `origin/main`
 - **`0a62eb4`:** `docs: record Phase 3 completion and full regression test results` — Pushed to `origin/main`
-- **Web Stage 1–2 commit:** Staging & pushing Next.js web foundation, auth, and role workspaces.
+- **`bc100f5`:** `feat(web): initialize Next.js App Router SaaS portal, auth/MFA flows, and role workspaces` — Pushed to `origin/main`
+- **Phase 4.1 commit:** Staging & pushing `AnnouncementsModule` & `ActivitiesModule`.
