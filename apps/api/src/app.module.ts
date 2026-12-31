@@ -12,6 +12,7 @@ import { StorageModule } from './infrastructure/storage/storage.module';
 import { AcademicTermsModule } from './modules/academic/academic-terms/academic-terms.module';
 import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
 import { ClassesModule } from './modules/academic/classes/classes.module';
+import { CurriculumModule } from './modules/academic/curriculum/curriculum.module';
 import { DepartmentsModule } from './modules/academic/departments/departments.module';
 import { DivisionsModule } from './modules/academic/divisions/divisions.module';
 import { SubjectsModule } from './modules/academic/subjects/subjects.module';
@@ -48,6 +49,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     ClassesModule,
     DivisionsModule,
     SubjectsModule,
+    CurriculumModule,
   ],
 })
 export class AppModule {}

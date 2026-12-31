@@ -68,3 +68,8 @@
 ### Milestone 2.4: SubjectsModule & SubjectOfferings (Completed)
 - Implemented [`SubjectsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/subjects/subjects.module.ts) (`/api/v1/subjects`, `/api/v1/subject-offerings`, `/api/v1/subject-offerings/:id/teachers`: HOD department scope, primary `SubjectTeacher` swap inside a single transaction, and role-scoped `buildOfferingVisibilityWhere` helper exported for downstream Phase 2 modules).
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/subjects.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- Committed & pushed Milestone 2.4 (`e4774ab`).
+
+### Milestone 2.5: CurriculumModule (Completed)
+- Added shared [`scope.util.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/common/utils/scope.util.ts) (`assertDepartmentScope`) and implemented [`CurriculumModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/curriculum/curriculum.module.ts) (`/api/v1/curriculum/semesters`, `/subjects/:subjectId/syllabus`, `/subjects/:subjectId/units`, `/units/:unitId`, `/units/:unitId/topics`, `/offerings/:offeringId/progress`, `/offerings/:offeringId/topics/:topicId/progress` with Principal/HOD/assigned-teacher scoping, weightage <= 100% validation, cross-subject guard, and computed completionPercentage).
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/curriculum.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.

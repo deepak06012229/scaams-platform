@@ -31,3 +31,4 @@ export * from './modules/academic/academic-terms/academic-terms.module';
 export * from './modules/academic/classes/classes.module';
 export * from './modules/academic/divisions/divisions.module';
 export * from './modules/academic/subjects/subjects.module';
+export * from './modules/academic/curriculum/curriculum.module';
