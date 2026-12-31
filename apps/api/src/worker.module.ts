@@ -38,6 +38,10 @@ import {
   ReportsService,
 } from './modules/campus-life/reports/reports.module';
 import {
+  RetentionModule,
+  RetentionService,
+} from './modules/governance/retention/retention.module';
+import {
   BulkImportService,
   BulkImportsModule,
 } from './modules/people/bulk-imports/bulk-imports.module';
@@ -235,6 +239,30 @@ export class ReportsExportWorkerProcessor extends WorkerHost {
   }
 }
 
+@Processor(QUEUES.RETENTION_ARCHIVAL, { concurrency: 2 })
+export class RetentionArchivalWorkerProcessor extends WorkerHost {
+  private readonly logger = new Logger(RetentionArchivalWorkerProcessor.name);
+
+  constructor(
+    @Inject(RetentionService) private readonly retention: RetentionService,
+  ) {
+    super();
+  }
+
+  async process(
+    job: Job<OutboxDispatchPayload<Record<string, unknown>>>,
+  ): Promise<unknown> {
+    if (job.name === 'retention.dry_check' && job.data.institutionId) {
+      const res = await this.retention.runDryCheck(job.data.institutionId);
+      this.logger.log(
+        `Evaluated retention dry-check for inst=${job.data.institutionId}`,
+      );
+      return res;
+    }
+    return { skipped: true };
+  }
+}
+
 @Injectable()
 export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OutboxPollerService.name);
@@ -281,6 +309,7 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     AttendanceModule,
     NotificationsModule,
     ReportsModule,
+    RetentionModule,
   ],
   providers: [
     NotificationsWorkerProcessor,
@@ -288,6 +317,7 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     FilesSecurityWorkerProcessor,
     AttendanceLifecycleWorkerProcessor,
     ReportsExportWorkerProcessor,
+    RetentionArchivalWorkerProcessor,
     OutboxPollerService,
   ],
 })

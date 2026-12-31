@@ -49,3 +49,5 @@ export * from './modules/campus-life/announcements/announcements.module';
 export * from './modules/campus-life/activities/activities.module';
 export * from './modules/campus-life/notifications/notifications.module';
 export * from './modules/campus-life/reports/reports.module';
+export * from './modules/governance/analytics/analytics.module';
+export * from './modules/governance/retention/retention.module';
