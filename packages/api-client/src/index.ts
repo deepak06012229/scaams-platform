@@ -1,7 +1,9 @@
 import type {
   ApiErrorResponse,
   ApiSuccessResponse,
+  CurrentUserMePayload,
   HealthReadinessPayload,
+  WebLoginResponsePayload,
 } from '@scaams/shared-types';
 
 export interface ScaamsApiClientConfig {
@@ -75,7 +77,17 @@ export class ScaamsApiClient {
       credentials: this.config.authMode === 'cookie' ? 'include' : init.credentials,
     });
 
-    if (response.status === 401 && allowRefresh && this.config.onRefreshToken) {
+    const isAuthExchangeRoute =
+      path.startsWith('/api/v1/auth/login') ||
+      path.startsWith('/api/v1/auth/refresh') ||
+      path.startsWith('/api/v1/auth/mfa/challenge');
+
+    if (
+      response.status === 401 &&
+      allowRefresh &&
+      !isAuthExchangeRoute &&
+      this.config.onRefreshToken
+    ) {
       const refreshed = await this.config.onRefreshToken();
       if (refreshed || this.config.authMode === 'cookie') {
         return this.request<T>(path, init, false);
@@ -87,6 +99,134 @@ export class ScaamsApiClient {
       throw new ScaamsApiError(response.status, body as ApiErrorResponse);
     }
     return body;
+  }
+
+  public get<T>(path: string, allowRefresh = true): Promise<ApiSuccessResponse<T>> {
+    return this.request<T>(path, { method: 'GET' }, allowRefresh);
+  }
+
+  public post<T>(
+    path: string,
+    payload?: unknown,
+    allowRefresh = true,
+  ): Promise<ApiSuccessResponse<T>> {
+    return this.request<T>(
+      path,
+      {
+        method: 'POST',
+        body: payload !== undefined ? JSON.stringify(payload) : undefined,
+      },
+      allowRefresh,
+    );
+  }
+
+  public put<T>(
+    path: string,
+    payload?: unknown,
+    allowRefresh = true,
+  ): Promise<ApiSuccessResponse<T>> {
+    return this.request<T>(
+      path,
+      {
+        method: 'PUT',
+        body: payload !== undefined ? JSON.stringify(payload) : undefined,
+      },
+      allowRefresh,
+    );
+  }
+
+  public patch<T>(
+    path: string,
+    payload?: unknown,
+    allowRefresh = true,
+  ): Promise<ApiSuccessResponse<T>> {
+    return this.request<T>(
+      path,
+      {
+        method: 'PATCH',
+        body: payload !== undefined ? JSON.stringify(payload) : undefined,
+      },
+      allowRefresh,
+    );
+  }
+
+  public del<T>(path: string, allowRefresh = true): Promise<ApiSuccessResponse<T>> {
+    return this.request<T>(path, { method: 'DELETE' }, allowRefresh);
+  }
+
+  public login(payload: {
+    email: string;
+    password: string;
+    platform?: 'WEB' | 'ANDROID' | 'IOS';
+    institutionId?: string;
+    deviceIdentifier?: string;
+    deviceName?: string;
+  }): Promise<ApiSuccessResponse<WebLoginResponsePayload>> {
+    return this.post<WebLoginResponsePayload>(
+      '/api/v1/auth/login',
+      { platform: 'WEB', ...payload },
+      false,
+    );
+  }
+
+  public completeMfaChallenge(payload: {
+    mfaChallengeToken: string;
+    totpCode?: string;
+    backupCode?: string;
+    platform?: 'WEB' | 'ANDROID' | 'IOS';
+    institutionId?: string;
+  }): Promise<ApiSuccessResponse<WebLoginResponsePayload>> {
+    return this.post<WebLoginResponsePayload>(
+      '/api/v1/auth/mfa/challenge',
+      { platform: 'WEB', ...payload },
+      false,
+    );
+  }
+
+  public refresh(refreshToken?: string): Promise<ApiSuccessResponse<{ refreshed?: boolean; expiresAt: string; csrfToken?: string }>> {
+    return this.post(
+      '/api/v1/auth/refresh',
+      refreshToken ? { refreshToken } : {},
+      false,
+    );
+  }
+
+  public logout(): Promise<ApiSuccessResponse<{ revoked: boolean }>> {
+    return this.post('/api/v1/auth/logout', {});
+  }
+
+  public logoutAll(includeCurrent = true): Promise<ApiSuccessResponse<{ revokedCount: number }>> {
+    return this.post('/api/v1/auth/logout-all', { includeCurrent });
+  }
+
+  public switchInstitution(institutionId: string): Promise<
+    ApiSuccessResponse<{
+      activeInstitutionId: string;
+      roles: string[];
+      permissions: string[];
+      accessToken?: string;
+    }>
+  > {
+    return this.post('/api/v1/auth/switch-institution', { institutionId });
+  }
+
+  public forgotPassword(email: string): Promise<ApiSuccessResponse<{ message: string }>> {
+    return this.post('/api/v1/auth/forgot-password', { email }, false);
+  }
+
+  public resetPassword(payload: {
+    token: string;
+    newPassword: string;
+  }): Promise<ApiSuccessResponse<{ message: string }>> {
+    return this.post('/api/v1/auth/reset-password', payload, false);
+  }
+
+  public verifyEmail(token: string): Promise<ApiSuccessResponse<{ verified: boolean }>> {
+    return this.post('/api/v1/auth/verify-email', { token }, false);
+  }
+
+  public getMe(): Promise<ApiSuccessResponse<CurrentUserMePayload>> {
+    return this.get<CurrentUserMePayload>('/api/v1/users/me');
   }
 
   public healthLive(): Promise<ApiSuccessResponse<{ status: string; timestamp: string }>> {

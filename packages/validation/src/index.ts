@@ -149,3 +149,64 @@ export function validateEnv(rawEnv: Record<string, unknown>): ParsedEnv {
   }
   return env;
 }
+
+export const loginFormSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter a valid institutional email'),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(128, 'Password must not exceed 128 characters'),
+  institutionId: z.string().uuid('Select a valid institution').optional(),
+});
+
+export const forgotPasswordFormSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Enter your registered email address'),
+});
+
+export const resetPasswordFormSchema = z
+  .object({
+    token: z
+      .string()
+      .trim()
+      .min(32, 'Reset token appears incomplete or invalid')
+      .max(256, 'Reset token is too long'),
+    newPassword: z
+      .string()
+      .regex(
+        STRONG_PASSWORD_REGEX,
+        'Use 10–128 characters with uppercase, lowercase, number, and symbol',
+      ),
+    confirmPassword: z.string().min(1, 'Confirm your new password'),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match',
+  });
+
+export const mfaChallengeFormSchema = z.object({
+  mfaChallengeToken: z.string().min(32),
+  mode: z.enum(['totp', 'backup']),
+  code: z.string().trim().min(6, 'Enter your verification code').max(32),
+});
+
+export const changePasswordFormSchema = z
+  .object({
+    currentPassword: z.string().min(8, 'Enter your current password').max(128),
+    newPassword: z
+      .string()
+      .regex(
+        STRONG_PASSWORD_REGEX,
+        'Use 10–128 characters with uppercase, lowercase, number, and symbol',
+      ),
+    confirmPassword: z.string().min(1, 'Confirm your new password'),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match',
+  });
+
+export type LoginFormInput = z.infer<typeof loginFormSchema>;
+export type ForgotPasswordFormInput = z.infer<typeof forgotPasswordFormSchema>;
+export type ResetPasswordFormInput = z.infer<typeof resetPasswordFormSchema>;
+export type MfaChallengeFormInput = z.infer<typeof mfaChallengeFormSchema>;
+export type ChangePasswordFormInput = z.infer<typeof changePasswordFormSchema>;

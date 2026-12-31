@@ -94,3 +94,81 @@ export interface OutboxDispatchPayload<T = Record<string, unknown>> {
   idempotencyKey: string;
   payload: T;
 }
+
+export interface AuthUserSummary {
+  id: string;
+  email: string | null;
+  firstName: string;
+  lastName: string;
+  mustChangePassword: boolean;
+  mfaEnabled: boolean;
+}
+
+export interface MembershipInstitutionSummary {
+  membershipId: string;
+  institutionId: string;
+  institutionCode: string;
+  institutionName: string;
+  roles: InstitutionRoleName[];
+}
+
+export interface WebLoginSessionPayload {
+  mfaRequired: false;
+  user: AuthUserSummary;
+  activeInstitutionId: string | null;
+  memberships: MembershipInstitutionSummary[];
+  roles: InstitutionRoleName[];
+  platformRoles: PlatformRoleName[];
+  permissions: PermissionKey[];
+  csrfToken: string;
+  sessionId: string;
+  expiresAt: string;
+}
+
+export interface MfaPendingLoginPayload {
+  mfaRequired: true;
+  mfaChallengeToken: string;
+  expiresAt: string;
+}
+
+export type WebLoginResponsePayload = WebLoginSessionPayload | MfaPendingLoginPayload;
+
+export interface CurrentUserMePayload {
+  id: string;
+  email: string | null;
+  phone: string | null;
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+  status: string;
+  emailVerifiedAt: string | null;
+  mfaEnabled: boolean;
+  mustChangePassword: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+  activeInstitutionId: string | null;
+  membershipId: string | null;
+  staffProfileId: string | null;
+  studentProfileId: string | null;
+  headedDepartmentIds: string[];
+  roles: InstitutionRoleName[];
+  platformRoles: PlatformRoleName[];
+  permissions: PermissionKey[];
+  memberships: Array<{
+    membershipId: string;
+    status: string;
+    institution: {
+      id: string;
+      code: string;
+      name: string;
+      status: string;
+      subdomain: string;
+    };
+    roles: InstitutionRoleName[];
+  }>;
+}
+
+export interface PaginatedItemsPayload<T> {
+  items: T[];
+  meta: PaginationMeta;
+}

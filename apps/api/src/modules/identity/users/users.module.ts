@@ -146,6 +146,10 @@ export class UsersService {
     return {
       ...user,
       activeInstitutionId: actor.activeInstitutionId,
+      membershipId: actor.membershipId,
+      staffProfileId: actor.staffProfileId,
+      studentProfileId: actor.studentProfileId,
+      headedDepartmentIds: actor.headedDepartmentIds,
       roles: actor.roles,
       platformRoles: actor.platformRoles,
       permissions: actor.permissions,
