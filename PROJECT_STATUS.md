@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 3 Stage 3B (`GradingModule` Completed -> Starting `ResultsModule`)
+> **Current Stage:** Phase 3 Completed -> Running Exit Verification & Full Regression (`test:all`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -27,6 +27,7 @@
 | **Phase 3.4 — `ResourcesModule`** | Completed | `/api/v1/resources*`, dept/class/subject categorization, draft/archive hiding, signed downloads via `FilesModule`; `resources.spec.ts` **1/1 pass** |
 | **Phase 3.5 — `ExaminationsModule`** | Completed | `/api/v1/exam-cycles*`, `/api/v1/assessment-components*`, cycle state lifecycle, roster eligibility, weight <= 100% guards; `examinations.spec.ts` **1/1 pass** |
 | **Phase 3.6 — `GradingModule`** | Completed | `/api/v1/grading-schemes*`, zero-eval band/gap validation, safe simulator, Principal sign-off, immutable versioning, SGPA engine; `grading.spec.ts` **1/1 pass** |
+| **Phase 3.7 — `ResultsModule`** | Completed | `/api/v1/results/*` (18 endpoints), L1/L2 + HOD-escalated review, post-lock corrections w/ `version++`, withhold masking, SGPA/CGPA publish; `results.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -48,4 +49,5 @@
 - **`15afb29`:** `feat(classroom): implement and test AssignmentsModule with versioning and grading bounds` — Pushed to `origin/main`
 - **`dbb42c9`:** `feat(content): implement and test ResourcesModule with scoped visibility` — Pushed to `origin/main`
 - **`e267c69`:** `feat(assessment): implement and test ExaminationsModule and eligibility` — Pushed to `origin/main`
-- **Phase 3.6 commit:** Staging & pushing `GradingModule` milestone.
+- **`5498fd7`:** `feat(assessment): implement and test GradingModule with safe formula validation` — Pushed to `origin/main`
+- **Phase 3.7 commit:** Staging & pushing `ResultsModule` milestone.

@@ -44,3 +44,4 @@ export * from './modules/classroom/attendance/attendance.module';
 export * from './modules/classroom/assignments/assignments.module';
 export * from './modules/assessment/examinations/examinations.module';
 export * from './modules/assessment/grading/grading.module';
+export * from './modules/assessment/results/results.module';
