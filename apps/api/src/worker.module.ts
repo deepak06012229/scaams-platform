@@ -21,6 +21,10 @@ import {
 import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule, RedisService } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
+import {
+  BulkImportService,
+  BulkImportsModule,
+} from './modules/people/bulk-imports/bulk-imports.module';
 
 @Processor(QUEUES.NOTIFICATIONS, { concurrency: 10 })
 export class NotificationsWorkerProcessor extends WorkerHost {
@@ -67,6 +71,41 @@ export class NotificationsWorkerProcessor extends WorkerHost {
   }
 }
 
+@Processor(QUEUES.BULK_IMPORTS, { concurrency: 3 })
+export class BulkImportsWorkerProcessor extends WorkerHost {
+  private readonly logger = new Logger(BulkImportsWorkerProcessor.name);
+
+  constructor(
+    @Inject(BulkImportService) private readonly bulkImports: BulkImportService,
+  ) {
+    super();
+  }
+
+  async process(
+    job: Job<OutboxDispatchPayload<Record<string, unknown>>>,
+  ): Promise<unknown> {
+    const asyncJobId = String(job.data.payload?.asyncJobId ?? '');
+    if (!asyncJobId) {
+      throw new Error(`Missing asyncJobId for bulk import job ${job.id}`);
+    }
+
+    if (job.name === 'bulk_import.students') {
+      await this.bulkImports.executeStudentImportJob(asyncJobId);
+      this.logger.log(`Completed student CSV import job ${asyncJobId}`);
+      return { ok: true, asyncJobId };
+    }
+
+    if (job.name === 'bulk_import.staff') {
+      await this.bulkImports.executeStaffImportJob(asyncJobId);
+      this.logger.log(`Completed staff CSV import job ${asyncJobId}`);
+      return { ok: true, asyncJobId };
+    }
+
+    this.logger.debug(`Unhandled bulk import job type "${job.name}" (jobId=${job.id})`);
+    return { skipped: true };
+  }
+}
+
 @Injectable()
 export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OutboxPollerService.name);
@@ -108,7 +147,12 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     OutboxModule,
     StorageModule,
     MailModule,
+    BulkImportsModule,
   ],
-  providers: [NotificationsWorkerProcessor, OutboxPollerService],
+  providers: [
+    NotificationsWorkerProcessor,
+    BulkImportsWorkerProcessor,
+    OutboxPollerService,
+  ],
 })
 export class WorkerModule {}

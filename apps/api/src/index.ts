@@ -33,3 +33,6 @@ export * from './modules/academic/divisions/divisions.module';
 export * from './modules/academic/subjects/subjects.module';
 export * from './modules/academic/curriculum/curriculum.module';
 export * from './modules/academic/timetable/timetable.module';
+export * from './modules/people/bulk-imports/bulk-imports.module';
+export * from './modules/people/students/students.module';
+export * from './modules/people/staff/staff.module';

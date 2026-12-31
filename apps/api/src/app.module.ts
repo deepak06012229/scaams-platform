@@ -17,6 +17,9 @@ import { DepartmentsModule } from './modules/academic/departments/departments.mo
 import { DivisionsModule } from './modules/academic/divisions/divisions.module';
 import { SubjectsModule } from './modules/academic/subjects/subjects.module';
 import { TimetableModule } from './modules/academic/timetable/timetable.module';
+import { BulkImportsModule } from './modules/people/bulk-imports/bulk-imports.module';
+import { StaffModule } from './modules/people/staff/staff.module';
+import { StudentsModule } from './modules/people/students/students.module';
 import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
 import { InstitutionsModule } from './modules/governance/institutions/institutions.module';
 import { PlatformAdminModule } from './modules/governance/platform-admin/platform-admin.module';
@@ -52,6 +55,9 @@ import { UsersModule } from './modules/identity/users/users.module';
     SubjectsModule,
     CurriculumModule,
     TimetableModule,
+    BulkImportsModule,
+    StudentsModule,
+    StaffModule,
   ],
 })
 export class AppModule {}

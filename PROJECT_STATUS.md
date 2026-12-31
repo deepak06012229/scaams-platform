@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.6 `TimetableModule` Completed -> Proceeding to `StudentsModule` & `StaffModule`)
+> **Current Stage:** Phase 2 (Module 2.7 `StudentsModule` & `StaffModule` Completed -> Proceeding to `EnrollmentsModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -17,6 +17,7 @@
 | **Phase 2.4 — `Subjects` & `SubjectOfferings`** | Completed | `/api/v1/subjects`, `/api/v1/subject-offerings`, `/api/v1/subject-offerings/:id/teachers` + role-scoped visibility helper; `subjects.spec.ts` **1/1 pass** |
 | **Phase 2.5 — `CurriculumModule`** | Completed | `/api/v1/curriculum/*` semesters, syllabus units/topics, offering completion tracker & topic progress; `curriculum.spec.ts` **1/1 pass** |
 | **Phase 2.6 — `TimetableModule`** | Completed | `/api/v1/timetable/*` & `/calendar-events`: conflict checks, holidays, overrides, timezone session materialization; `timetable.spec.ts` **1/1 pass** |
+| **Phase 2.7 — `StudentsModule` & `StaffModule`** | Completed | `/api/v1/students*`, `/api/v1/staff*`, BullMQ + MinIO CSV imports, strict Teacher student visibility scope, quota guards; `students-staff.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -28,4 +29,5 @@
 - **`f8ed284`:** `feat(academic): implement and test ClassesModule and DivisionsModule` — Pushed to `origin/main`
 - **`e4774ab`:** `feat(academic): implement and test SubjectsModule and offerings visibility` — Pushed to `origin/main`
 - **`6951dcd`:** `feat(academic): implement and test CurriculumModule and syllabus progress` — Pushed to `origin/main`
-- **Phase 2.6 commit:** Staging & pushing `TimetableModule` milestone.
+- **`6f4b378`:** `feat(academic): implement and test TimetableModule and session materialization` — Pushed to `origin/main`
+- **Phase 2.7 commit:** Staging & pushing `StudentsModule`, `StaffModule`, and `BulkImportsModule` milestone.
