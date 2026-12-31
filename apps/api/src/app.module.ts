@@ -14,6 +14,7 @@ import { AcademicYearsModule } from './modules/academic/academic-years/academic-
 import { ClassesModule } from './modules/academic/classes/classes.module';
 import { DepartmentsModule } from './modules/academic/departments/departments.module';
 import { DivisionsModule } from './modules/academic/divisions/divisions.module';
+import { SubjectsModule } from './modules/academic/subjects/subjects.module';
 import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
 import { InstitutionsModule } from './modules/governance/institutions/institutions.module';
 import { PlatformAdminModule } from './modules/governance/platform-admin/platform-admin.module';
@@ -46,6 +47,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     AcademicTermsModule,
     ClassesModule,
     DivisionsModule,
+    SubjectsModule,
   ],
 })
 export class AppModule {}

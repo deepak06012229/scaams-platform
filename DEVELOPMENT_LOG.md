@@ -63,3 +63,8 @@
 ### Milestone 2.3: ClassesModule & DivisionsModule (Completed)
 - Implemented [`ClassesModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/classes/classes.module.ts) (`/api/v1/classes`: HOD department-scoped create/update/soft-delete with in-use guard) and [`DivisionsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/divisions/divisions.module.ts) (`/api/v1/divisions`, `/api/v1/divisions/:id/batches`, `/api/v1/division-batches`: HOD department scope, class teacher assignment, division/batch capacity guards against `maxCapacity` overflow & active enrollments).
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/classes-divisions.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- Committed & pushed Milestone 2.3 (`f8ed284`).
+
+### Milestone 2.4: SubjectsModule & SubjectOfferings (Completed)
+- Implemented [`SubjectsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/subjects/subjects.module.ts) (`/api/v1/subjects`, `/api/v1/subject-offerings`, `/api/v1/subject-offerings/:id/teachers`: HOD department scope, primary `SubjectTeacher` swap inside a single transaction, and role-scoped `buildOfferingVisibilityWhere` helper exported for downstream Phase 2 modules).
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/subjects.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.

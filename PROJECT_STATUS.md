@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.3 `Classes` & `Divisions` Completed -> Proceeding to `Subjects` & `SubjectOfferings`)
+> **Current Stage:** Phase 2 (Module 2.4 `Subjects` & `SubjectOfferings` Completed -> Proceeding to `CurriculumModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -14,6 +14,7 @@
 | **Phase 2.1 — `DepartmentsModule`** | Completed | `/api/v1/departments` CRUD + HOD role sync + soft-delete guards; `departments.spec.ts` **2/2 pass** |
 | **Phase 2.2 — `AcademicYears` & `Terms`** | Completed | `/api/v1/academic-years` & `/api/v1/academic-terms` date bounds, current flags & lifecycle; `academic-years-terms.spec.ts` **1/1 pass** |
 | **Phase 2.3 — `Classes` & `Divisions`** | Completed | `/api/v1/classes`, `/api/v1/divisions`, `/api/v1/division-batches` HOD scope & capacity invariants; `classes-divisions.spec.ts` **1/1 pass** |
+| **Phase 2.4 — `Subjects` & `SubjectOfferings`** | Completed | `/api/v1/subjects`, `/api/v1/subject-offerings`, `/api/v1/subject-offerings/:id/teachers` + role-scoped visibility helper; `subjects.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -22,4 +23,5 @@
 - **`f47cbda`:** `feat(auth): complete Phase 1 authentication, TOTP MFA, tenant guards, onboarding, and scoped RBAC` — Pushed to `origin/main`
 - **`db3d30f`:** `feat(academic): implement and test DepartmentsModule with HOD role sync` — Pushed to `origin/main`
 - **`c5eee40`:** `feat(academic): implement and test AcademicYearsModule and AcademicTermsModule` — Pushed to `origin/main`
-- **Phase 2.3 commit:** Staging & pushing `ClassesModule` & `DivisionsModule` milestone.
+- **`f8ed284`:** `feat(academic): implement and test ClassesModule and DivisionsModule` — Pushed to `origin/main`
+- **Phase 2.4 commit:** Staging & pushing `SubjectsModule` & `SubjectOfferings` milestone.
