@@ -105,3 +105,13 @@
   - `test:phase1`: **1/1 suite, 4/4 tests PASS** (`0` failed, `0` skipped)
   - `test:phase2`: **9/9 suites, 10/10 tests PASS** (`0` failed, `0` skipped)
 - All 4 Docker dev containers (`scaams-postgres`, `scaams-redis`, `scaams-minio`, `scaams-mailpit`) healthy. Phase 2 exit criteria satisfied; ready for Phase 3 upon approval.
+- Committed & pushed Phase 2 exit update (`788c892`).
+
+---
+
+## Phase 3 Milestones
+
+### Milestone 3.1: FilesModule & Secure Storage Lifecycle (Completed)
+- Updated `ErrorCodes` in `@scaams/constants` with Phase 3 domain codes (`FILE_TOO_LARGE`, `UNSUPPORTED_MIME`, `FILE_SCAN_NOT_CLEAN`, `PARENT_DOWNLOAD_RESTRICTED`, `SESSION_NOT_ACTIVE`, `SESSION_LOCKED`, `ALREADY_MARKED`, `SELF_APPROVAL_FORBIDDEN`, `GRADING_FORMULA_NOT_VALIDATED`, `WEIGHT_SUM_EXCEEDS_100`, `MARKS_EXCEED_MAX`, `NOT_ENROLLED`), added `clamav` getter in `AppConfigService`, and wired `test:phase3` into [package.json](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/package.json) & [jest.config.cjs](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/jest.config.cjs).
+- Implemented [`FilesModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/content/files/files.module.ts) (`/api/v1/files/presign-upload`, `/:id/complete`, `/:id`, `/:id/download-url`, `DELETE /:id`) and `FilesSecurityWorkerProcessor` in [`worker.module.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/worker.module.ts) with MIME allowlists, 25 MB limit, server-side SHA-256 verification, magic-byte spoofing rejection, EICAR + optional ClamAV TCP scanning, short-lived signed downloads, parent submission restriction, and `attachCleanFilesToEntity` helper.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/files.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.

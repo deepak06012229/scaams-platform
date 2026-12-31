@@ -7,7 +7,7 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 import { Processor, WorkerHost } from '@nestjs/bullmq';
-import { QUEUES } from '@scaams/constants';
+import { QUEUES, OUTBOX_TOPICS } from '@scaams/constants';
 import type { OutboxDispatchPayload } from '@scaams/shared-types';
 import type { Job } from 'bullmq';
 import { AppConfigModule, AppConfigService } from './common/config/app-config.module';
@@ -21,6 +21,10 @@ import {
 import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule, RedisService } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
+import {
+  FilesModule,
+  FilesService,
+} from './modules/content/files/files.module';
 import {
   BulkImportService,
   BulkImportsModule,
@@ -106,6 +110,33 @@ export class BulkImportsWorkerProcessor extends WorkerHost {
   }
 }
 
+@Processor(QUEUES.FILES_SECURITY, { concurrency: 5 })
+export class FilesSecurityWorkerProcessor extends WorkerHost {
+  private readonly logger = new Logger(FilesSecurityWorkerProcessor.name);
+
+  constructor(@Inject(FilesService) private readonly files: FilesService) {
+    super();
+  }
+
+  async process(
+    job: Job<OutboxDispatchPayload<Record<string, unknown>>>,
+  ): Promise<unknown> {
+    if (job.name === OUTBOX_TOPICS.FILE_SCAN_MALWARE) {
+      const fileAssetId = String(job.data.payload?.fileAssetId ?? '');
+      if (!fileAssetId) {
+        throw new Error(`Missing fileAssetId for scan job ${job.id}`);
+      }
+      const res = await this.files.scanFileAsset(fileAssetId);
+      this.logger.log(
+        `Scanned FileAsset ${fileAssetId} -> ${res?.scanStatus ?? 'MISSING'}`,
+      );
+      return { ok: true, fileAssetId, scanStatus: res?.scanStatus };
+    }
+    this.logger.debug(`Unhandled files-security job "${job.name}" (${job.id})`);
+    return { skipped: true };
+  }
+}
+
 @Injectable()
 export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OutboxPollerService.name);
@@ -148,10 +179,12 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     StorageModule,
     MailModule,
     BulkImportsModule,
+    FilesModule,
   ],
   providers: [
     NotificationsWorkerProcessor,
     BulkImportsWorkerProcessor,
+    FilesSecurityWorkerProcessor,
     OutboxPollerService,
   ],
 })

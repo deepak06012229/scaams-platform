@@ -5,6 +5,7 @@ module.exports = {
   testMatch: [
     '<rootDir>/tests/phase1/**/*.spec.ts',
     '<rootDir>/tests/phase2/**/*.spec.ts',
+    '<rootDir>/tests/phase3/**/*.spec.ts',
   ],
   testTimeout: 30000,
   moduleFileExtensions: ['ts', 'js', 'json'],

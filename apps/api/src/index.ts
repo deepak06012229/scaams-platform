@@ -38,3 +38,4 @@ export * from './modules/people/students/students.module';
 export * from './modules/people/staff/staff.module';
 export * from './modules/people/enrollments/enrollments.module';
 export * from './modules/people/parents/parents.module';
+export * from './modules/content/files/files.module';

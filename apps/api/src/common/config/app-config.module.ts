@@ -121,6 +121,14 @@ export class AppConfigService {
       batchSize: this.configService.get('OUTBOX_BATCH_SIZE', { infer: true }),
     };
   }
+
+  get clamav() {
+    return {
+      host: this.configService.get('CLAMAV_HOST', { infer: true }),
+      port: this.configService.get('CLAMAV_PORT', { infer: true }),
+      enabled: this.configService.get('CLAMAV_ENABLED', { infer: true }),
+    };
+  }
 }
 
 @Global()
