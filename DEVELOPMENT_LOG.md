@@ -135,3 +135,7 @@
 ### Milestone 3.5: ExaminationsModule & Assessment Components (Completed)
 - Implemented [`ExaminationsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/assessment/examinations/examinations.module.ts) (`/api/v1/exam-cycles/*` and `/api/v1/assessment-components/*`) with `ExamCycle` lifecycle state transitions, offering-level eligible roster checks, and `SubjectAssessmentComponent` management enforcing component mark bounds, `weightPercentage <= 100%` (`WEIGHT_SUM_EXCEEDS_100`), and in-use deletion protection.
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/examinations.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+
+### Milestone 3.6: GradingModule & Safe Formula Evaluation (Completed)
+- Implemented [`GradingModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/assessment/grading/grading.module.ts) (`/api/v1/grading-schemes/*`) with zero-`eval` structured JSON grading band & aggregation config validation (`OVERLAPPING_BANDS`, `BAND_COVERAGE_GAP`, `GRADE_POINTS_EXCEED_MAX`), deterministic simulation (including mandatory-component failure & absent handling), Principal formal formula sign-off (`isFormulaValidated`), immutable `version + 1` cloning, and validated-only SGPA/CGPA computation helpers exported for `ResultsModule`.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/grading.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
