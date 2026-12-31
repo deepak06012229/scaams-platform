@@ -17,6 +17,7 @@ import { DepartmentsModule } from './modules/academic/departments/departments.mo
 import { DivisionsModule } from './modules/academic/divisions/divisions.module';
 import { SubjectsModule } from './modules/academic/subjects/subjects.module';
 import { TimetableModule } from './modules/academic/timetable/timetable.module';
+import { AssignmentsModule } from './modules/classroom/assignments/assignments.module';
 import { AttendanceModule } from './modules/classroom/attendance/attendance.module';
 import { FilesModule } from './modules/content/files/files.module';
 import { BulkImportsModule } from './modules/people/bulk-imports/bulk-imports.module';
@@ -66,6 +67,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     ParentsModule,
     FilesModule,
     AttendanceModule,
+    AssignmentsModule,
   ],
 })
 export class AppModule {}
