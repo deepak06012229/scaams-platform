@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.8 `EnrollmentsModule` Completed -> Proceeding to `ParentsModule`)
+> **Current Stage:** Phase 2 (Module 2.9 `ParentsModule` Completed -> Running Phase 2 Exit Verification)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -19,6 +19,7 @@
 | **Phase 2.6 — `TimetableModule`** | Completed | `/api/v1/timetable/*` & `/calendar-events`: conflict checks, holidays, overrides, timezone session materialization; `timetable.spec.ts` **1/1 pass** |
 | **Phase 2.7 — `StudentsModule` & `StaffModule`** | Completed | `/api/v1/students*`, `/api/v1/staff*`, BullMQ + MinIO CSV imports, strict Teacher student visibility scope, quota guards; `students-staff.spec.ts` **1/1 pass** |
 | **Phase 2.8 — `EnrollmentsModule`** | Completed | `/api/v1/enrollments*`, `/subject-enrollments*`, capacity/roll guards, batch promote, mid-term transfer + immutable `EnrollmentMovementLog`; `enrollments.spec.ts` **1/1 pass** |
+| **Phase 2.9 — `ParentsModule`** | Completed | `/api/v1/parents/children`, `/api/v1/parent-links*`, multi-child verified access, `SELF_LINK_FORBIDDEN`, verify/revoke w/ snapshot; `parents.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -32,4 +33,5 @@
 - **`6951dcd`:** `feat(academic): implement and test CurriculumModule and syllabus progress` — Pushed to `origin/main`
 - **`6f4b378`:** `feat(academic): implement and test TimetableModule and session materialization` — Pushed to `origin/main`
 - **`cf8497e`:** `feat(people): implement and test StudentsModule, StaffModule, and BullMQ CSV import worker` — Pushed to `origin/main`
-- **Phase 2.8 commit:** Staging & pushing `EnrollmentsModule` milestone.
+- **`c3dac22`:** `feat(people): implement and test EnrollmentsModule with transfers and promotions` — Pushed to `origin/main`
+- **Phase 2.9 commit:** Staging & pushing `ParentsModule` milestone.

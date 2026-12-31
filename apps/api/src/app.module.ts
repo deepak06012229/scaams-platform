@@ -19,6 +19,7 @@ import { SubjectsModule } from './modules/academic/subjects/subjects.module';
 import { TimetableModule } from './modules/academic/timetable/timetable.module';
 import { BulkImportsModule } from './modules/people/bulk-imports/bulk-imports.module';
 import { EnrollmentsModule } from './modules/people/enrollments/enrollments.module';
+import { ParentsModule } from './modules/people/parents/parents.module';
 import { StaffModule } from './modules/people/staff/staff.module';
 import { StudentsModule } from './modules/people/students/students.module';
 import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
@@ -60,6 +61,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     StudentsModule,
     StaffModule,
     EnrollmentsModule,
+    ParentsModule,
   ],
 })
 export class AppModule {}

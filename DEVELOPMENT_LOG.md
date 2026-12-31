@@ -88,3 +88,8 @@
 ### Milestone 2.8: EnrollmentsModule & Electives (Completed)
 - Implemented [`EnrollmentsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/people/enrollments/enrollments.module.ts) (`/api/v1/enrollments`, `/enrollments/:id`, `/enrollments/promote`, `/enrollments/:id/transfer`, `/subject-enrollments`, `DELETE /subject-enrollments/:id`) enforcing division/batch capacities, unique roll numbers, transactional batch promotion/detention, mid-term transfers with immutable `EnrollmentMovementLog` while preserving elective `SubjectEnrollment` rows, and exporting `isStudentEnrolledInOffering` for Phase 3.
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/enrollments.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- Committed & pushed Milestone 2.8 (`c3dac22`).
+
+### Milestone 2.9: ParentsModule & Guardian Links (Completed)
+- Implemented [`ParentsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/people/parents/parents.module.ts) (`/api/v1/parents/children`, `/api/v1/parent-links`, `PATCH /parent-links/:id/permissions`, `POST /parent-links/:id/verify`, `POST /parent-links/:id/revoke`) enforcing multi-child verified access, granular visibility permission flags, `SELF_LINK_FORBIDDEN` (`422`), HOD department scope, immutable revocation snapshot audit + outbox email notification, and exported `assertParentChildAccess` for Phase 3.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/parents.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
