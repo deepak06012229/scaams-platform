@@ -68,23 +68,23 @@ export default function DashboardPage() {
         />
       )}
 
-      {/* Isolated Phase 4 rollout visibility banner */}
+      {/* Phase 4 active capabilities summary */}
       {activeRole !== 'PLATFORM_ADMIN' && (
         <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 className="text-xs font-semibold text-[#0F172A]">
-                Phase 4 module rollout tracker
+                Campus operations & governance capabilities
               </h2>
               <p className="text-xs text-[#64748B]">
-                Panels below connect automatically as Announcements, Activities, Notifications, Reports, Analytics, and Retention APIs are activated.
+                Live API modules connected across Announcements, Activities, Notifications SSE, Reports PDF/CSV, Analytics, and Retention.
               </p>
             </div>
             <Link
               href="/dashboard/campus-life"
               className="text-xs font-medium text-[#1E3A8A] hover:underline"
             >
-              Inspect integration status
+              Open campus operations console
             </Link>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

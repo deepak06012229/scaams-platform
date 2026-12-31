@@ -932,6 +932,7 @@ export function PrincipalDashboard() {
   const [schemes, setSchemes] = useState<any[]>([]);
   const [batches, setBatches] = useState<any[]>([]);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
+  const [analytics, setAnalytics] = useState<any>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -939,18 +940,23 @@ export function PrincipalDashboard() {
     setLoading(true);
     setError(null);
     try {
-      const [instRes, deptRes, schemeRes, batchRes, auditRes] = await Promise.all([
-        scaamsApi.get<any>('/api/v1/institution'),
-        scaamsApi.get<{ items: any[] }>('/api/v1/departments?limit=50'),
-        scaamsApi.get<{ items: any[] }>('/api/v1/grading-schemes?limit=20'),
-        scaamsApi.get<{ items: any[] }>('/api/v1/results/batches?limit=25'),
-        scaamsApi.get<{ items: any[] }>('/api/v1/audit-logs?limit=8'),
-      ]);
+      const [instRes, deptRes, schemeRes, batchRes, auditRes, anRes] =
+        await Promise.all([
+          scaamsApi.get<any>('/api/v1/institution'),
+          scaamsApi.get<{ items: any[] }>('/api/v1/departments?limit=50'),
+          scaamsApi.get<{ items: any[] }>('/api/v1/grading-schemes?limit=20'),
+          scaamsApi.get<{ items: any[] }>('/api/v1/results/batches?limit=25'),
+          scaamsApi.get<{ items: any[] }>('/api/v1/audit-logs?limit=8'),
+          scaamsApi
+            .get<any>('/api/v1/analytics/institution/overview')
+            .catch(() => null),
+        ]);
       setInstitution(instRes.data);
       setDepartments(deptRes.data.items ?? []);
       setSchemes(schemeRes.data.items ?? []);
       setBatches(batchRes.data.items ?? []);
       setAuditLogs(auditRes.data.items ?? []);
+      if (anRes) setAnalytics(anRes.data);
     } catch (err) {
       setError(
         err instanceof ScaamsApiError
@@ -1030,9 +1036,16 @@ export function PrincipalDashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label="Active departments"
-          value={departments.length}
+          label="Students / Staff"
+          value={`${analytics?.totalStudents ?? 0} / ${analytics?.totalStaff ?? 0}`}
+          detail={`${departments.length} active departments`}
           accent="primary"
+        />
+        <StatTile
+          label="Campus attendance rate"
+          value={analytics ? `${analytics.avgAttendancePct}%` : '—'}
+          detail={`${analytics?.defaulterCount ?? 0} defaulters (<75%)`}
+          accent="teal"
         />
         <StatTile
           label="Unvalidated grading formulas"
@@ -1043,13 +1056,8 @@ export function PrincipalDashboard() {
         <StatTile
           label="Batches ready to publish"
           value={readyToPublish.length}
-          detail="Approved by HOD / reviewer"
+          detail={`${analytics?.publishedBatchesPct ?? 0}% institutional batches live`}
           accent="teal"
-        />
-        <StatTile
-          label="Recent audit events"
-          value={auditLogs.length}
-          detail="Immutable institutional trail"
         />
       </div>
 

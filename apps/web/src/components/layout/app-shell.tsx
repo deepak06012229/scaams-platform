@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { LoadingRows } from '@/components/ui/state-panel';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { useAuth, type ActivePersonaRole } from '@/context/auth-context';
-import { ScaamsApiError } from '@/lib/api';
+import { ScaamsApiError, scaamsApi } from '@/lib/api';
 
 interface NavLinkItem {
   href: string;
@@ -96,12 +96,29 @@ export function AppShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [switchingTenant, setSwitchingTenant] = useState(false);
   const [switchError, setSwitchError] = useState<string | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
 
   useEffect(() => {
     if (!loading && !user) {
       router.replace('/login');
     }
   }, [loading, user, router]);
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    scaamsApi
+      .get<{ unreadCount: number }>('/api/v1/notifications/unread-count')
+      .then((res) => {
+        if (active) setUnreadCount(res.data.unreadCount ?? 0);
+      })
+      .catch(() => {
+        // Non-blocking badge probe
+      });
+    return () => {
+      active = false;
+    };
+  }, [user, pathname]);
 
   if (loading || !user) {
     return (
@@ -324,10 +341,15 @@ export function AppShell({
 
               <Link
                 href="/dashboard/campus-life"
-                title="Announcements & notifications status"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                title="Announcements & notifications"
+                className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
               >
                 <Bell className="h-4 w-4" aria-hidden="true" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0D9488] px-1 text-[10px] font-semibold text-white tabular-nums">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
               </Link>
             </div>
           </div>
