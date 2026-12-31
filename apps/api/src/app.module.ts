@@ -15,6 +15,8 @@ import { GradingModule } from './modules/assessment/grading/grading.module';
 import { ResultsModule } from './modules/assessment/results/results.module';
 import { AnnouncementsModule } from './modules/campus-life/announcements/announcements.module';
 import { ActivitiesModule } from './modules/campus-life/activities/activities.module';
+import { NotificationsModule } from './modules/campus-life/notifications/notifications.module';
+import { ReportsModule } from './modules/campus-life/reports/reports.module';
 import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
 import { ClassesModule } from './modules/academic/classes/classes.module';
 import { CurriculumModule } from './modules/academic/curriculum/curriculum.module';
@@ -80,6 +82,8 @@ import { UsersModule } from './modules/identity/users/users.module';
     ResultsModule,
     AnnouncementsModule,
     ActivitiesModule,
+    NotificationsModule,
+    ReportsModule,
   ],
 })
 export class AppModule {}

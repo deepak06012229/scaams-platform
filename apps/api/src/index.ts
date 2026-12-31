@@ -47,3 +47,5 @@ export * from './modules/assessment/grading/grading.module';
 export * from './modules/assessment/results/results.module';
 export * from './modules/campus-life/announcements/announcements.module';
 export * from './modules/campus-life/activities/activities.module';
+export * from './modules/campus-life/notifications/notifications.module';
+export * from './modules/campus-life/reports/reports.module';

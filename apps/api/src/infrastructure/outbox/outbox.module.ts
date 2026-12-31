@@ -149,7 +149,7 @@ export class OutboxDispatcherService {
             };
 
             await targetQueue.add(row.event_type, jobData, {
-              jobId: row.idempotency_key,
+              jobId: row.idempotency_key.replace(/[^a-zA-Z0-9._-]/g, '_'),
               attempts: 3,
               backoff: { type: 'exponential', delay: 5000 },
             });

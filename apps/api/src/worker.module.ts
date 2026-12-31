@@ -30,6 +30,14 @@ import {
   FilesService,
 } from './modules/content/files/files.module';
 import {
+  NotificationsModule,
+  NotificationsService,
+} from './modules/campus-life/notifications/notifications.module';
+import {
+  ReportsModule,
+  ReportsService,
+} from './modules/campus-life/reports/reports.module';
+import {
   BulkImportService,
   BulkImportsModule,
 } from './modules/people/bulk-imports/bulk-imports.module';
@@ -41,6 +49,8 @@ export class NotificationsWorkerProcessor extends WorkerHost {
   constructor(
     @Inject(MailService) private readonly mail: MailService,
     @Inject(RedisService) private readonly redis: RedisService,
+    @Inject(NotificationsService)
+    private readonly notifications: NotificationsService,
   ) {
     super();
   }
@@ -72,6 +82,32 @@ export class NotificationsWorkerProcessor extends WorkerHost {
       });
       this.logger.log(`Dispatched email job ${job.id} (${res.messageId})`);
       return res;
+    }
+
+    if (
+      job.name === 'announcements.published' ||
+      job.name === 'activities.waitlist_promoted'
+    ) {
+      const p = job.data.payload as {
+        recipientUserIds?: string[];
+        recipientUserId?: string;
+        title?: string;
+      };
+      const recipients = p.recipientUserIds
+        ? p.recipientUserIds
+        : p.recipientUserId
+          ? [p.recipientUserId]
+          : [];
+      return this.notifications.deliverEventToUsers({
+        institutionId: job.data.institutionId,
+        recipientUserIds: recipients,
+        eventCategory:
+          job.name === 'announcements.published'
+            ? 'ANNOUNCEMENT_PUBLISHED'
+            : 'ACTIVITY_WAITLIST_PROMOTED',
+        subject: p.title ?? 'SCAAMS Campus Notification',
+        body: `You have a new update on SCAAMS: ${p.title ?? job.name}`,
+      });
     }
 
     this.logger.debug(`Unhandled notification job type "${job.name}" (jobId=${job.id})`);
@@ -177,6 +213,28 @@ export class AttendanceLifecycleWorkerProcessor extends WorkerHost {
   }
 }
 
+@Processor(QUEUES.REPORTS_EXPORT, { concurrency: 3 })
+export class ReportsExportWorkerProcessor extends WorkerHost {
+  private readonly logger = new Logger(ReportsExportWorkerProcessor.name);
+
+  constructor(@Inject(ReportsService) private readonly reports: ReportsService) {
+    super();
+  }
+
+  async process(
+    job: Job<OutboxDispatchPayload<Record<string, unknown>>>,
+  ): Promise<unknown> {
+    if (job.name === 'reports.generate_export') {
+      const res = await this.reports.executeExportJob(
+        job.data.payload as unknown as Parameters<ReportsService['executeExportJob']>[0],
+      );
+      this.logger.log(`Completed report export job ${res.asyncJobId}`);
+      return res;
+    }
+    return { skipped: true };
+  }
+}
+
 @Injectable()
 export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OutboxPollerService.name);
@@ -221,12 +279,15 @@ export class OutboxPollerService implements OnModuleInit, OnModuleDestroy {
     BulkImportsModule,
     FilesModule,
     AttendanceModule,
+    NotificationsModule,
+    ReportsModule,
   ],
   providers: [
     NotificationsWorkerProcessor,
     BulkImportsWorkerProcessor,
     FilesSecurityWorkerProcessor,
     AttendanceLifecycleWorkerProcessor,
+    ReportsExportWorkerProcessor,
     OutboxPollerService,
   ],
 })

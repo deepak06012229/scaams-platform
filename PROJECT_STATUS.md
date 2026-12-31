@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 4.1 Completed (`Announcements` & `Activities`) -> Starting `NotificationsModule` & `ReportsModule`
+> **Current Stage:** Phase 4.2 Completed (`Notifications` & `Reports`) -> Starting `AnalyticsModule` & `RetentionModule`
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -31,6 +31,7 @@
 | **Phase 3 Regression (`test:all`)** | Completed | Full regression: `test:db` **8/8**, `test:phase0` **8/8**, `test:phase1` **4/4**, `test:phase2` **10/10 (9 suites)**, `test:phase3` **7/7 (7 suites)**; **165** OpenAPI paths verified |
 | **Web Stage 1–2 — Next.js App** | Completed | `@scaams/web` (Next.js 15 App Router, Tailwind v4), cookie/CSRF/MFA auth, tenant/role switchers, 6 role workspaces; `tsc --noEmit` & `next build` (17 routes) PASS |
 | **Phase 4.1 — `Announcements` & `Activities`** | Completed | `/api/v1/announcements*` (target authority + feed), `/api/v1/activities*` (atomic waitlist promotion); `announcements-activities.spec.ts` **1/1 pass** |
+| **Phase 4.2 — `Notifications` & `Reports`** | Completed | `/api/v1/notifications*`, SSE stream, preferences, `/api/v1/reports/*` defaulters, dossiers, async MinIO PDF/CSV export, Outbox BullMQ fix; `notifications-reports.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -55,4 +56,5 @@
 - **`5498fd7`:** `feat(assessment): implement and test GradingModule with safe formula validation` — Pushed to `origin/main`
 - **`0a62eb4`:** `docs: record Phase 3 completion and full regression test results` — Pushed to `origin/main`
 - **`bc100f5`:** `feat(web): initialize Next.js App Router SaaS portal, auth/MFA flows, and role workspaces` — Pushed to `origin/main`
-- **Phase 4.1 commit:** Staging & pushing `AnnouncementsModule` & `ActivitiesModule`.
+- **`ff81823`:** `feat(campus-life): implement and test AnnouncementsModule and ActivitiesModule` — Pushed to `origin/main`
+- **Phase 4.2 commit:** Staging & pushing `NotificationsModule`, `ReportsModule`, worker export processor & BullMQ outbox jobId sanitization.
