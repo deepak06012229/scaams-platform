@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.5 `CurriculumModule` Completed -> Proceeding to `TimetableModule`)
+> **Current Stage:** Phase 2 (Module 2.6 `TimetableModule` Completed -> Proceeding to `StudentsModule` & `StaffModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **Phase 2.3 — `Classes` & `Divisions`** | Completed | `/api/v1/classes`, `/api/v1/divisions`, `/api/v1/division-batches` HOD scope & capacity invariants; `classes-divisions.spec.ts` **1/1 pass** |
 | **Phase 2.4 — `Subjects` & `SubjectOfferings`** | Completed | `/api/v1/subjects`, `/api/v1/subject-offerings`, `/api/v1/subject-offerings/:id/teachers` + role-scoped visibility helper; `subjects.spec.ts` **1/1 pass** |
 | **Phase 2.5 — `CurriculumModule`** | Completed | `/api/v1/curriculum/*` semesters, syllabus units/topics, offering completion tracker & topic progress; `curriculum.spec.ts` **1/1 pass** |
+| **Phase 2.6 — `TimetableModule`** | Completed | `/api/v1/timetable/*` & `/calendar-events`: conflict checks, holidays, overrides, timezone session materialization; `timetable.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -26,4 +27,5 @@
 - **`c5eee40`:** `feat(academic): implement and test AcademicYearsModule and AcademicTermsModule` — Pushed to `origin/main`
 - **`f8ed284`:** `feat(academic): implement and test ClassesModule and DivisionsModule` — Pushed to `origin/main`
 - **`e4774ab`:** `feat(academic): implement and test SubjectsModule and offerings visibility` — Pushed to `origin/main`
-- **Phase 2.5 commit:** Staging & pushing `CurriculumModule` milestone.
+- **`6951dcd`:** `feat(academic): implement and test CurriculumModule and syllabus progress` — Pushed to `origin/main`
+- **Phase 2.6 commit:** Staging & pushing `TimetableModule` milestone.

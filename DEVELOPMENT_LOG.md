@@ -73,3 +73,8 @@
 ### Milestone 2.5: CurriculumModule (Completed)
 - Added shared [`scope.util.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/common/utils/scope.util.ts) (`assertDepartmentScope`) and implemented [`CurriculumModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/curriculum/curriculum.module.ts) (`/api/v1/curriculum/semesters`, `/subjects/:subjectId/syllabus`, `/subjects/:subjectId/units`, `/units/:unitId`, `/units/:unitId/topics`, `/offerings/:offeringId/progress`, `/offerings/:offeringId/topics/:topicId/progress` with Principal/HOD/assigned-teacher scoping, weightage <= 100% validation, cross-subject guard, and computed completionPercentage).
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/curriculum.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- Committed & pushed Milestone 2.5 (`6951dcd`).
+
+### Milestone 2.6: TimetableModule & Academic Calendar (Completed)
+- Implemented [`TimetableModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/academic/timetable/timetable.module.ts) (`/api/v1/timetable`, `/timetable/my-schedule`, `/timetable/slots`, `/timetable/exceptions`, `/timetable/generate-sessions`, `/calendar-events`) with teacher/room/division conflict detection + `23P01` exclusion fallback, parallel batch labs support, timezone-aware `LectureSession` materialization respecting holidays & overrides idempotently, and role-scoped schedule views.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase2/timetable.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
