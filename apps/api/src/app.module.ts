@@ -20,6 +20,7 @@ import { TimetableModule } from './modules/academic/timetable/timetable.module';
 import { AssignmentsModule } from './modules/classroom/assignments/assignments.module';
 import { AttendanceModule } from './modules/classroom/attendance/attendance.module';
 import { FilesModule } from './modules/content/files/files.module';
+import { ResourcesModule } from './modules/content/resources/resources.module';
 import { BulkImportsModule } from './modules/people/bulk-imports/bulk-imports.module';
 import { EnrollmentsModule } from './modules/people/enrollments/enrollments.module';
 import { ParentsModule } from './modules/people/parents/parents.module';
@@ -68,6 +69,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     FilesModule,
     AttendanceModule,
     AssignmentsModule,
+    ResourcesModule,
   ],
 })
 export class AppModule {}

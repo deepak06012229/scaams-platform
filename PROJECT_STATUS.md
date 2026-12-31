@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 3 Stage 3A (Milestone 3.3 `AssignmentsModule` Completed -> Proceeding to `ResourcesModule`)
+> **Current Stage:** Phase 3 Stage 3B (Stage 3A Completed -> Starting `ExaminationsModule`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -24,6 +24,7 @@
 | **Phase 3.1 — `FilesModule`** | Completed | `/api/v1/files/*`, MinIO presigned PUT/GET, server SHA-256, magic-byte/EICAR/ClamAV scan worker, parent isolation; `files.spec.ts` **1/1 pass** |
 | **Phase 3.2 — `AttendanceModule`** | Completed | `/api/v1/attendance/*`, signed rotating QR, replay/shared-device guard, GPS/Wi-Fi HMAC risk signals, lock & G4 escalation; `attendance.spec.ts` **1/1 pass** |
 | **Phase 3.3 — `AssignmentsModule`** | Completed | `/api/v1/assignments*`, `/api/v1/submissions*`, immutable submission versions, late cutoffs, G10 bounds, parent isolation; `assignments.spec.ts` **1/1 pass** |
+| **Phase 3.4 — `ResourcesModule`** | Completed | `/api/v1/resources*`, dept/class/subject categorization, draft/archive hiding, signed downloads via `FilesModule`; `resources.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -42,4 +43,5 @@
 - **`788c892`:** `docs: record Phase 2 completion and full regression test results` — Pushed to `origin/main`
 - **`2293d56`:** `feat(content): implement and test FilesModule with malware scanning and worker` — Pushed to `origin/main`
 - **`bd1cc95`:** `feat(classroom): implement and test AttendanceModule with dynamic QR, telemetry, and corrections` — Pushed to `origin/main`
-- **Phase 3.3 commit:** Staging & pushing `AssignmentsModule` milestone.
+- **`15afb29`:** `feat(classroom): implement and test AssignmentsModule with versioning and grading bounds` — Pushed to `origin/main`
+- **Phase 3.4 commit:** Staging & pushing `ResourcesModule` milestone.

@@ -125,3 +125,9 @@
 ### Milestone 3.3: AssignmentsModule & Submission Versioning (Completed)
 - Implemented [`AssignmentsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/classroom/assignments/assignments.module.ts) (`/api/v1/assignments/*`, `/api/v1/submissions/*`) with draft hiding, student publish outbox notifications, mode & deadline/late-cutoff validation, immutable `AssignmentSubmissionVersion` snapshots w/ clean MinIO file attachment binding, G10 bidirectional `maxMarks` bounds & underflow protection, and parent attachment masking.
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/assignments.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- Committed & pushed Milestone 3.3 (`15afb29`).
+
+### Milestone 3.4: ResourcesModule & Categorized Storage Access (Completed)
+- Added shared `assertOfferingStaffScope` to [`scope.util.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/common/utils/scope.util.ts) and implemented [`ResourcesModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/content/resources/resources.module.ts) (`/api/v1/resources/*`) supporting department/class/subject/offering categorization, draft/archive hiding from students/parents, and private signed-URL access through `FilesModule`.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/resources.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
+- **Stage 3A (Classroom Foundation) Completed.**
