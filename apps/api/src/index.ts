@@ -36,3 +36,4 @@ export * from './modules/academic/timetable/timetable.module';
 export * from './modules/people/bulk-imports/bulk-imports.module';
 export * from './modules/people/students/students.module';
 export * from './modules/people/staff/staff.module';
+export * from './modules/people/enrollments/enrollments.module';
