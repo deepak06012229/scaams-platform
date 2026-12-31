@@ -26,3 +26,5 @@ export * from './modules/identity/memberships/memberships.module';
 export * from './modules/identity/roles-permissions/roles-permissions.module';
 export * from './modules/identity/users/users.module';
 export * from './modules/academic/departments/departments.module';
+export * from './modules/academic/academic-years/academic-years.module';
+export * from './modules/academic/academic-terms/academic-terms.module';

@@ -9,6 +9,8 @@ import { OutboxModule } from './infrastructure/outbox/outbox.module';
 import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
+import { AcademicTermsModule } from './modules/academic/academic-terms/academic-terms.module';
+import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
 import { DepartmentsModule } from './modules/academic/departments/departments.module';
 import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
 import { InstitutionsModule } from './modules/governance/institutions/institutions.module';
@@ -38,6 +40,8 @@ import { UsersModule } from './modules/identity/users/users.module';
     InstitutionsModule,
     MembershipsModule,
     DepartmentsModule,
+    AcademicYearsModule,
+    AcademicTermsModule,
   ],
 })
 export class AppModule {}
