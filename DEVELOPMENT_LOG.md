@@ -131,3 +131,7 @@
 - Added shared `assertOfferingStaffScope` to [`scope.util.ts`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/common/utils/scope.util.ts) and implemented [`ResourcesModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/content/resources/resources.module.ts) (`/api/v1/resources/*`) supporting department/class/subject/offering categorization, draft/archive hiding from students/parents, and private signed-URL access through `FilesModule`.
 - Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/resources.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.
 - **Stage 3A (Classroom Foundation) Completed.**
+
+### Milestone 3.5: ExaminationsModule & Assessment Components (Completed)
+- Implemented [`ExaminationsModule`](file:///c:/Users/Deepak/OneDrive/Desktop/scaams-platform/apps/api/src/modules/assessment/examinations/examinations.module.ts) (`/api/v1/exam-cycles/*` and `/api/v1/assessment-components/*`) with `ExamCycle` lifecycle state transitions, offering-level eligible roster checks, and `SubjectAssessmentComponent` management enforcing component mark bounds, `weightPercentage <= 100%` (`WEIGHT_SUM_EXCEEDS_100`), and in-use deletion protection.
+- Executed `npm run build` (`0` errors) and `npx jest --config apps/api/jest.config.cjs tests/phase3/examinations.spec.ts --runInBand`: **1/1 test PASS, 0 failures, 0 skipped**.

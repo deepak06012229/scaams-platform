@@ -10,6 +10,7 @@ import { QueueModule } from './infrastructure/queue/queue.module';
 import { RedisModule } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
 import { AcademicTermsModule } from './modules/academic/academic-terms/academic-terms.module';
+import { ExaminationsModule } from './modules/assessment/examinations/examinations.module';
 import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
 import { ClassesModule } from './modules/academic/classes/classes.module';
 import { CurriculumModule } from './modules/academic/curriculum/curriculum.module';
@@ -70,6 +71,7 @@ import { UsersModule } from './modules/identity/users/users.module';
     AttendanceModule,
     AssignmentsModule,
     ResourcesModule,
+    ExaminationsModule,
   ],
 })
 export class AppModule {}
