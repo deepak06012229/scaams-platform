@@ -11,7 +11,9 @@ import { RedisModule } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
 import { AcademicTermsModule } from './modules/academic/academic-terms/academic-terms.module';
 import { AcademicYearsModule } from './modules/academic/academic-years/academic-years.module';
+import { ClassesModule } from './modules/academic/classes/classes.module';
 import { DepartmentsModule } from './modules/academic/departments/departments.module';
+import { DivisionsModule } from './modules/academic/divisions/divisions.module';
 import { AuditLogsModule } from './modules/governance/audit-logs/audit-logs.module';
 import { InstitutionsModule } from './modules/governance/institutions/institutions.module';
 import { PlatformAdminModule } from './modules/governance/platform-admin/platform-admin.module';
@@ -42,6 +44,8 @@ import { UsersModule } from './modules/identity/users/users.module';
     DepartmentsModule,
     AcademicYearsModule,
     AcademicTermsModule,
+    ClassesModule,
+    DivisionsModule,
   ],
 })
 export class AppModule {}

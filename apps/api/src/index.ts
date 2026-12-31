@@ -28,3 +28,5 @@ export * from './modules/identity/users/users.module';
 export * from './modules/academic/departments/departments.module';
 export * from './modules/academic/academic-years/academic-years.module';
 export * from './modules/academic/academic-terms/academic-terms.module';
+export * from './modules/academic/classes/classes.module';
+export * from './modules/academic/divisions/divisions.module';

@@ -1,7 +1,7 @@
 # SCAAMS 2.0 — Project Status
 
 > **Last Updated:** 2026-12-31  
-> **Current Stage:** Phase 2 (Module 2.2 `AcademicYears` & `AcademicTerms` Completed -> Proceeding to `Classes` & `Divisions`)
+> **Current Stage:** Phase 2 (Module 2.3 `Classes` & `Divisions` Completed -> Proceeding to `Subjects` & `SubjectOfferings`)
 
 | Stage / Phase | Status | Evidence & Notes |
 | :--- | :--- | :--- |
@@ -13,6 +13,7 @@
 | **Step 4 — Phase 1 Auth & RBAC** | Completed | Auth, TOTP MFA, Refresh Reuse Detection, Platform/Tenant Guards, Invitations, Users/Devices, AuditLogs, Institutions, Memberships; `npm run test:phase1` **4/4 Jest suites pass** |
 | **Phase 2.1 — `DepartmentsModule`** | Completed | `/api/v1/departments` CRUD + HOD role sync + soft-delete guards; `departments.spec.ts` **2/2 pass** |
 | **Phase 2.2 — `AcademicYears` & `Terms`** | Completed | `/api/v1/academic-years` & `/api/v1/academic-terms` date bounds, current flags & lifecycle; `academic-years-terms.spec.ts` **1/1 pass** |
+| **Phase 2.3 — `Classes` & `Divisions`** | Completed | `/api/v1/classes`, `/api/v1/divisions`, `/api/v1/division-batches` HOD scope & capacity invariants; `classes-divisions.spec.ts` **1/1 pass** |
 
 ## Git Commit & Push Status
 - **Remote:** `origin` -> `https://github.com/deepak06012229/scaams-platform.git`
@@ -20,4 +21,5 @@
 - **`e557ebc`:** `feat(core): complete Phase 0 NestJS API, Worker, Outbox, Storage, and shared packages` — Pushed to `origin/main`
 - **`f47cbda`:** `feat(auth): complete Phase 1 authentication, TOTP MFA, tenant guards, onboarding, and scoped RBAC` — Pushed to `origin/main`
 - **`db3d30f`:** `feat(academic): implement and test DepartmentsModule with HOD role sync` — Pushed to `origin/main`
-- **Phase 2.2 commit:** Staging & pushing `AcademicYearsModule` & `AcademicTermsModule` milestone.
+- **`c5eee40`:** `feat(academic): implement and test AcademicYearsModule and AcademicTermsModule` — Pushed to `origin/main`
+- **Phase 2.3 commit:** Staging & pushing `ClassesModule` & `DivisionsModule` milestone.
